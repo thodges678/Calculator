@@ -1,0 +1,71 @@
+=== Calculator quality gate ===
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/thoma/devops/Calculator
+plugins: typeguard-4.4.4
+collecting ... collected 16 items
+
+test_batch_calculator.py::test_process_addition PASSED                   [  6%]
+test_batch_calculator.py::test_process_calculation_subtract FAILED       [ 12%]
+test_batch_calculator.py::test_process_calculation_multiply PASSED       [ 18%]
+test_batch_calculator.py::test_process_calculation_divide PASSED         [ 25%]
+test_batch_calculator.py::test_process_calculation_unknown_op PASSED     [ 31%]
+test_batch_calculator.py::test_process_calculation_invalid_num PASSED    [ 37%]
+test_batch_calculator.py::test_process_calculation_div_by_zero PASSED    [ 43%]
+test_batch_calculator.py::test_process_calculation_error_priority PASSED [ 50%]
+test_batch_calculator.py::test_process_calculation_negative_sub FAILED   [ 56%]
+test_batch_calculator.py::test_process_calculation_decimal_add PASSED    [ 62%]
+test_batch_calculator.py::test_process_calculation_whitespace_add PASSED [ 68%]
+test_calculator.py::test_add PASSED                                      [ 75%]
+test_calculator.py::test_divide PASSED                                   [ 81%]
+test_calculator.py::test_subtract FAILED                                 [ 87%]
+test_calculator.py::test_multiply PASSED                                 [ 93%]
+test_calculator.py::test_divide_uneven PASSED                            [100%]
+
+=================================== FAILURES ===================================
+______________________ test_process_calculation_subtract _______________________
+
+    def test_process_calculation_subtract():
+>       assert process_calculation("subtract", "5", "4") == ("OK", 1, "")
+E       AssertionError: assert ('OK', 20.0, '') == ('OK', 1, '')
+E         
+E         At index 1 diff: 20.0 != 1
+E         
+E         Full diff:
+E           (
+E               'OK',
+E         -     1,...
+E         
+E         ...Full output truncated (3 lines hidden), use '-vv' to show
+
+test_batch_calculator.py:7: AssertionError
+____________________ test_process_calculation_negative_sub _____________________
+
+    def test_process_calculation_negative_sub():
+>       assert process_calculation("subtract", "2", "12") == ("OK", -10, "")
+E       AssertionError: assert ('OK', 24.0, '') == ('OK', -10, '')
+E         
+E         At index 1 diff: 24.0 != -10
+E         
+E         Full diff:
+E           (
+E               'OK',
+E         -     -10,...
+E         
+E         ...Full output truncated (3 lines hidden), use '-vv' to show
+
+test_batch_calculator.py:28: AssertionError
+________________________________ test_subtract _________________________________
+
+    def test_subtract():
+>       assert subtract(7,3) == 4
+E       assert 21 == 4
+E        +  where 21 = subtract(7, 3)
+
+test_calculator.py:10: AssertionError
+=========================== short test summary info ============================
+FAILED test_batch_calculator.py::test_process_calculation_subtract - Assertio...
+FAILED test_batch_calculator.py::test_process_calculation_negative_sub - Asse...
+FAILED test_calculator.py::test_subtract - assert 21 == 4
+========================= 3 failed, 13 passed in 0.03s =========================

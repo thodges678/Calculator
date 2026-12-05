@@ -37,7 +37,7 @@ Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
 - Requirement and retained test: [
-    R1 - Addition, test_batch_calculator.py -                                 test_proccess_addition]
+    R1 - Addition, test_batch_calculator.py - test_proccess_addition]
 - Expected result and actual failure: [
     Expected result - "OK", 13, "" 
     Actual failure - NotImplementedError]
@@ -60,10 +60,26 @@ missing feature is acceptable; retain the test in the final suite.
     Ci calls it with ./scripts/check.sh after installing dependencies
     The script runs the pytest tests on both calculator.py and batch_calculator.py. The set -e command ensures that the script exits with non-zero on the first failure.
     Hook -]
-- Prerequisites and hook installation: [commands or README reference]
-- Blocked commit attempt: [short transcript, base commit and working-tree state]
-- Permitted commit after the fix: [short transcript and resulting hash]
-- Hook limitations and independent CI checks: [your explanation]
+- Prerequisites and hook installation: [
+    Path - hooks/pre-commit
+    Run chmod +x hooks/pre-commit in the repository root from the terminal in order to allow for execution.
+    And run git config core.hooksPath hooks to allow for the hook to run from the folder hooks not .git/hooks
+    ]
+- Blocked commit attempt: [
+    Bash hash - 73237eb3598110f0a838c777dca29372622ba97c
+    Ran command git commit, failed calculator quality gates (evidence/hook-blocked.txt), git status shows changes as still to be commited (evidence/hook-blocked.png).
+    After attempt hash - 73237eb3598110f0a838c777dca29372622ba97c]
+- Permitted commit after the fix: [
+    Ran git commit, checks passed with no changes to commit (evidence/hook-allowed.txt)
+    Hash after fix - 73237eb3598110f0a838c777dca29372622ba97c
+]
+- Hook limitations and independent CI checks: [
+    The hook allows for checks to be ran before changes are even committed to the local git repository. This ensures that the failure it not commited and that only working code can be stored
+
+    However, if the hook is not implemented correctly, such as the hook/pre-commit not having the executable permission or core.hooksPath not being configured to hooks folder the hook will not run and protect the repository.
+
+    CI checks are still required to be run independantly as they start from a clean checkout and runs for everyone who pushes to origin stopping people from bypassing the tests that do not have the hook active. The CI calls the same check.sh running the same tests however from a fresh checkout stopping personal untracked files interferring. This allows for trustworthly and repeatable results.
+]
 
 The hook may use the same failure case as section 2 or another case. A blocked
 commit attempt has no new commit hash; identify its base commit and changes.
