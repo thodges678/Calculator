@@ -1,4 +1,4 @@
-# Coursework evidence
+ # Coursework evidence
 
 Use these headings to organise your own results and explanations. Replace
 bracketed prompts and remove unused prompts. Supplied headings are permitted
@@ -27,10 +27,9 @@ submit the final CI run as a separate PDF or screenshot.
     README.md - Contains brief description of how use calculator and what it does
     .gitignore - Contains files to be ignored by git]
 - Feature branch and PR: 
-    [Coursework,(https://github.com/thodges678/Calculator/pull/3), Inital Feature Branch PR.pdf]
+    [Main branch, feature, link, and pdf screenshot]
 - Self-review: 
-    [Added Evidence files before-commit.txt holding the commit hash, and local-before.txt holding the test result.
-    As well as the test_batch_calculator.py file and editing EVIDENCE.md]
+    [Review pull request]
 
 ## 2. Test failure, diagnosis and fix
 
