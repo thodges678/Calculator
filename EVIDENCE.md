@@ -91,7 +91,11 @@ commit attempt has no new commit hash; identify its base commit and changes.
     python3 batch_runner.py data/mixed.csv mixed-results.csv > evidence/native-mixed-summary.txt 2> evidence/native-mixed-errors.txt  
     Normal - evidence/native-normal-summary.txt + evidence/native-normal-errors.txt
     Mixed - evidence/native-mixed-summary.txt + evidence/native-mixed-errors.txt]
-- Container build/run commands and image tag: [README reference or commands]
+- Container build/run commands and image tag: [
+    Docker version - 29.9.3
+    Python version -3.14.4
+    OS - Ubuntu linux
+]
 - Input/output transfer: [how files enter and leave the container]
 - Mixed-run interpretation: [
 Native run: 
