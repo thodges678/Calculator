@@ -17,6 +17,7 @@ submit the final CI run as a separate PDF or screenshot.
 ## 1. Starting point and Git review
 
 - Starting commit: [59dbd9338f8d6f9af7189835a5e5aa79bc314aac]
+
 - Reused lab files, tests and examples: 
     [calculator.py -Allows for input of two numbers and a operations of add, subtract, mutliply     or  divide
     run.sh - Bash file to allow calculator to be run from ./run.sh
@@ -26,8 +27,10 @@ submit the final CI run as a separate PDF or screenshot.
     REQUIREMENTS.md - Contains 6 requirements for calculator.py
     README.md - Contains brief description of how use calculator and what it does
     .gitignore - Contains files to be ignored by git]
+
 - Feature branch and PR: 
     [Main branch, feature, link, and pdf screenshot]
+
 - Self-review: 
     [Review pull request]
 
@@ -38,18 +41,25 @@ missing feature is acceptable; retain the test in the final suite.
 
 - Requirement and retained test: [
     R1 - Addition, test_batch_calculator.py - test_proccess_addition]
+
 - Expected result and actual failure: [
     Expected result - "OK", 13, "" 
     Actual failure - NotImplementedError]
-- Before/fix commits: [Before - cfd59fa3dd49c2a86973f0123cf929fd26928eac
-                       Fix - a2c88dae97497fed3ffa7de049d172f10743534f ]
+
+- Before/fix commits: [
+    Before - cfd59fa3dd49c2a86973f0123cf929fd26928eac
+    Fix - a2c88dae97497fed3ffa7de049d172f10743534f ]
+
 - Failing/passing local runs: [
     Command python3 -m pytest -v > evidence/local-before.txt 2>&1 Outcome - Test failed with NotImplementedError, Test passed Log Pathes - evidence/local-before.txt, evidence/local-after.txt ]
+
 - Failing/passing CI runs: 
     [Before - URL(https://github.com/thodges678/Calculator/actions/runs/44670624222) evidence/ci-before-commit.pdf, evidence/ci-before-commit-log-exert.txt
     After - URL https://github.com/thodges678/Calculator/actions/runs/44929071654 commit - a2c88dae97497fed3ffa7de049d172f10743534f, evidence/ci-after.pdf, evidence/ci-after.txt]
+
 - CI diagnosis: 
     [event- push , runner- ubuntu-latest, job- tests, failed step - Run the tests, Log message - NotImplementedError, Error: Process completed with exit code 1]
+
 - Cause and implementation fix: 
     [Tests job raised a NotImplementedError as addition wasn't implemented. Procces_calculation function within batch_calculator.py was subsequently updated to accomdate the wanted behaviour. Tests assertion was unchanged and went from failing to passing between the two commits]
 
@@ -60,19 +70,23 @@ missing feature is acceptable; retain the test in the final suite.
     Ci calls it with ./scripts/check.sh after installing dependencies
     The script runs the pytest tests on both calculator.py and batch_calculator.py. The set -e command ensures that the script exits with non-zero on the first failure.
     Hook -]
+
 - Prerequisites and hook installation: [
     Path - hooks/pre-commit
     Run chmod +x hooks/pre-commit in the repository root from the terminal in order to allow for execution.
     And run git config core.hooksPath hooks to allow for the hook to run from the folder hooks not .git/hooks
     ]
+
 - Blocked commit attempt: [
     Bash hash - 73237eb3598110f0a838c777dca29372622ba97c
     Ran command git commit, failed calculator quality gates (evidence/hook-blocked.txt), git status shows changes as still to be commited (evidence/hook-blocked.png).
     After attempt hash - 73237eb3598110f0a838c777dca29372622ba97c]
+
 - Permitted commit after the fix: [
     Ran git commit, checks passed with no changes to commit (evidence/hook-allowed.txt)
     Hash after fix - 73237eb3598110f0a838c777dca29372622ba97c
 ]
+
 - Hook limitations and independent CI checks: [
     The hook allows for checks to be ran before changes are even committed to the local git repository. This ensures that the failure it not commited and that only working code can be stored
 
@@ -91,12 +105,28 @@ commit attempt has no new commit hash; identify its base commit and changes.
     python3 batch_runner.py data/mixed.csv mixed-results.csv > evidence/native-mixed-summary.txt 2> evidence/native-mixed-errors.txt  
     Normal - evidence/native-normal-summary.txt + evidence/native-normal-errors.txt
     Mixed - evidence/native-mixed-summary.txt + evidence/native-mixed-errors.txt]
+
 - Container build/run commands and image tag: [
-    Docker version - 29.9.3
-    Python version -3.14.4
-    OS - Ubuntu linux
+    Docker build command 
+    - docker build -t calculator:1.0 .
+
+    Docker image tag
+    - calculator:1.0
+
+    Docker run commands
+    - docker run --rm -v "$(pwd)/results:/app/results" calculator:1.0 data/mixed.csv results/mixed-results.csv
 ]
-- Input/output transfer: [how files enter and leave the container]
+
+- Input/output transfer: [
+    Input
+    - The docker file copys the data folder into the image so that the container reads its own snapshot of the files through COPY data/ ./data/
+    - -v allows me to mount my local files to the docker image allowing the output to be stored in the local results folder and be saved outside of the image.
+
+    Output
+    - Local results folder is mounted at /app/results in the docker run command allowing the runner to write the output results.csv into the local results folder through the -v flag.
+    - results.csv is the default CMD output unless specified otherwise through the run command.
+]
+
 - Mixed-run interpretation: [
 Native run: 
     The mixed.csv file was able to be fully processed giving the summary that 8 records were procssed, 4 succeded, 4 failed. [native-mixed-summary.txt]
@@ -106,9 +136,18 @@ Native run:
     However, the following record 3 (multiply, 4, 5) succeeded and the rest of the file was able to be processed.
 
 Container run: 
+    The mixed.csv file was fully processed giving an output that 8 records were processed, 4 being succeful and 4 giving errors [docker-mixed-summary.txt]
+    This matches the native run and shows that the image is working as intended
 
+    Record 4 failed with UNKOWN_OPERATION error due to the input being (power, 2, 3) a command that is not recognised [docker-mixed-errors.txt].
+    However, the record 6 (divide, 5, 2) suceeded giving 2.5 and the rest of the file was able to be processed
 ]
-- Python version and Docker environment: [what you used]
+
+- Python version and Docker environment: [
+    Docker version - 29.9.3
+    Python version -3.14.10
+    OS - Ubuntu 26.04.1 LTS
+]
 
 ## 5. Container checks in CI during development
 
