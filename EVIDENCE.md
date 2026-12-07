@@ -163,14 +163,19 @@ Container run:
 ## 5. Container checks in CI during development
 
 - Checked-out source commit and CI run: [hash, URL and saved file in evidence/]
+
 - Test gate, image build and smoke-test outcomes: [steps and results]
+
 - Smoke fixture and expected-output check: [paths and what is asserted]
+
 - Failure handling: [why failed tests stop the build and wrong output fails CI]
 
 ## 6. Reproduction notes
 
 - Checkout tested during development: [commit]
+
 - Documented setup and commands tried: [README reference]
+
 - Outcome and any limitations: [your results]
 
 The final fresh checkout must test the declared release commit. Record its

@@ -1,0 +1,9 @@
+operation,a,b
+divide, 6, 2
+subtract, ,4
+add, 6, 7
+power, 6, 2
+multiply, 15, 2
+divide, 5, 0
+add, 2, world
+subtract, 6, 9
