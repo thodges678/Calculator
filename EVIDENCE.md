@@ -29,10 +29,21 @@ submit the final CI run as a separate PDF or screenshot.
     .gitignore - Contains files to be ignored by git]
 
 - Feature branch and PR: 
-    [Main branch, feature, link, and pdf screenshot]
+    [
+        Base branch - Coursework
+        Feature branch - dockerImplementation
+        PR link - https://github.com/thodges678/Calculator/pull/7
+        PR Saved - evidence/docker-PR.pdf
+    ]
 
 - Self-review: 
-    [Review pull request]
+    [Upon reviewing the diff for PR #7 of dockerImplementation into coursework, I discovered that the Dockerfile and .dockerignore were both correctly tracked and implemented which I checked by comparing the results of calculations from native file to the stored.
+
+    However, it also included many other changes due to the evidence having to be tracked of these files. These were intentional as the evidence is required to be tracked. I further checked that no tokens or ignored files were committed as it could compromise the repository.
+    
+    Furthermore, the PR passed all CI checks ensuring that the created pytest tests still pass in a fresh checkout. This does not however, cover the quality of the Dockerfile which I had to manually review myself through the terminal.
+    
+    Overall, I believe the PR provided a successful implementation of the Dockerfile.]
 
 ## 2. Test failure, diagnosis and fix
 
