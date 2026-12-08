@@ -25,7 +25,6 @@ submit the final CI run as a separate PDF or screenshot.
     test_calculator.py - Pytest file to test calculator functions
     requirements-dev.txt - Contains required software to run the code
     REQUIREMENTS.md - Contains 6 requirements for calculator.py
-    README.md - Contains brief description of how use calculator and what it does
     .gitignore - Contains files to be ignored by git]
 
 - Feature branch and PR: 
@@ -162,13 +161,35 @@ Container run:
 
 ## 5. Container checks in CI during development
 
-- Checked-out source commit and CI run: [hash, URL and saved file in evidence/]
+- Checked-out source commit and CI run: [
+    Commit Hash - b38b3af02a19c8d78f3bafaa420d871c5cd7e2a7
+    URL - https://github.com/thodges678/Calculator/actions/runs/47950668323
+    Run summary - Smoke-Test-CI.pdf
+    Log excerpt - Smoke-Test-Log.txt
+]
 
-- Test gate, image build and smoke-test outcomes: [steps and results]
+- Test gate, image build and smoke-test outcomes: [
+    Checkout Code - Passed
+    Set up python 3.13 - Passed
+    Install test tools - Passed
+    Run the tests (calls scripts/check.sh)- Passed
+    Build image (calculator:ci) - Passed
+    Smoke test (Calls scripts/smokeCheck.sh in image)- Passed
+]
 
-- Smoke fixture and expected-output check: [paths and what is asserted]
+- Smoke fixture and expected-output check: [
+    The smoke check script (scripts/smokeCheck.sh) runs the a container from calculator:ci with the path smoke/smoke_input.csv as the input file.
 
-- Failure handling: [why failed tests stop the build and wrong output fails CI]
+    smoke_input.csv contains 8 test cases 4 which should be successful and 4 which are erroneous and contain all three possible error codes and test all four operators.
+
+    The results of the calculations by the image (smoke_out/smoke-results.csv) is then checked against the contents of smoke/smoke_expected.csv (the expected results I calculated by hand), through use of the diff command.
+]
+
+- Failure handling: [
+    The order of the CI workflow ensures that the test step is run before the docker image is created. This in turn stops the build if the tests failed as they would exit with non-zero causing the workflow to fail.
+
+    In order to ensure that the smoke check fails upon giving an unexpected result, as typically it would return 0 as long as all data was processed irreguardless of result. If smoke_out/smoke-results.csv does not match smoke/smoke_expected.csv (diff -u smoke/smoke_expected.csv smoke_out/smoke-results.csv;). The else section of the if statement is enacted and the script is exited with a value of one (exit 1). Since this is a non-zero value the workflow fails and the error is caught.
+]
 
 ## 6. Reproduction notes
 
