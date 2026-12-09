@@ -57,9 +57,11 @@ A Python 3 batch calculator used from the Terminal, built for SCCM4910.
 
 ## Git Hook
     Path - hooks/pre-commit
-    Run chmod +x hooks/pre-commit in the repository root from the terminal in order to allow for execution.
+    Run chmod +x hooks/pre-commit 
+        In the repository root in order to allow for execution.
     
-    And run git config core.hooksPath hooks to allow for the hook to run from the folder hooks not .git/hooks
+    Run git config core.hooksPath hooks 
+        To allow for the hook to run from the folder hooks not .git/hooks
 
 ## Docker
 ### Build
@@ -87,7 +89,7 @@ A Python 3 batch calculator used from the Terminal, built for SCCM4910.
 
 
 ## Reuse acknowledgements
-    calculator.py - Allows for input of two numbers and a operations of add, subtract, mutliply     or  divide
+    calculator.py - Allows for input of two numbers and a operations of add, subtract, mutliply or divide
 
     run.sh - Bash file to allow calculator to be run from ./run.sh
 
@@ -102,4 +104,6 @@ A Python 3 batch calculator used from the Terminal, built for SCCM4910.
     .gitignore - Contains files to be ignored by git
 
 ## AI acknowledgement
-    Cluade ai was utlisied in order to explain difficult concepts and to explain what documentation and evidence would be key for me to make. As well as, help me to set up new software I do not have prior experience in.
+    Cluade ai was utlisied in order to explain difficult concepts
+    and to explain what documentation and evidence would be key for me to make. 
+    As well as, help me to set up new software I do not have prior experience in.
