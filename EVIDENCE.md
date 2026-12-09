@@ -19,9 +19,9 @@ submit the final CI run as a separate PDF or screenshot.
 - Starting commit: [59dbd9338f8d6f9af7189835a5e5aa79bc314aac]
 
 - Reused lab files, tests and examples: 
-    [calculator.py -Allows for input of two numbers and a operations of add, subtract, mutliply     or  divide
-    run.sh - Bash file to allow calculator to be run from ./run.sh
-    check.sh - Bash file to display whether a test is passed
+    [calculator.py -Allows for input of two numbers and an operation of add, subtract, multiply or  divide
+    run.sh - Bash script to allow calculator to be run from ./run.sh
+    check.sh - Bash script to display whether a test is passed
     test_calculator.py - Pytest file to test calculator functions
     requirements-dev.txt - Contains required software to run the code
     REQUIREMENTS.md - Contains 6 requirements for calculator.py
@@ -53,7 +53,7 @@ missing feature is acceptable; retain the test in the final suite.
     R1 - Addition, test_batch_calculator.py - test_proccess_addition]
 
 - Expected result and actual failure: [
-    Expected result - "OK", 13, "" 
+    Expected result - ("OK",13,"")
     Actual failure - NotImplementedError]
 
 - Before/fix commits: [
@@ -61,7 +61,7 @@ missing feature is acceptable; retain the test in the final suite.
     Fix - a2c88dae97497fed3ffa7de049d172f10743534f ]
 
 - Failing/passing local runs: [
-    Command python3 -m pytest -v > evidence/local-before.txt 2>&1 Outcome - Test failed with NotImplementedError, Test passed Log Pathes - evidence/local-before.txt, evidence/local-after.txt ]
+    Command python3 -m pytest -v > evidence/local-before.txt 2>&1 Outcome - Test failed with NotImplementedError, Test passed Log paths - evidence/local-before.txt, evidence/local-after.txt ]
 
 - Failing/passing CI runs: 
     [Before - URL(https://github.com/thodges678/Calculator/actions/runs/44670624222) evidence/ci-before-commit.pdf, evidence/ci-before-commit-log-exert.txt
@@ -71,13 +71,13 @@ missing feature is acceptable; retain the test in the final suite.
     [event- push , runner- ubuntu-latest, job- tests, failed step - Run the tests, Log message - NotImplementedError, Error: Process completed with exit code 1]
 
 - Cause and implementation fix: 
-    [Tests job raised a NotImplementedError as addition wasn't implemented. Procces_calculation function within batch_calculator.py was subsequently updated to accomdate the wanted behaviour. Tests assertion was unchanged and went from failing to passing between the two commits]
+    [Tests job raised a NotImplementedError as addition wasn't implemented. process_calculation function within batch_calculator.py was subsequently updated to accommodate the wanted behaviour. Tests assertion was unchanged and went from failing to passing between the two commits]
 
 ## 3. Repeatable checks and local hook
 
 - Common check script: [
     Path - scripts/check.sh. Run locally with ./scripts/check.sh
-    Ci calls it with ./scripts/check.sh after installing dependencies
+    CI calls it with ./scripts/check.sh after installing dependencies
     The script runs the pytest tests on both calculator.py and batch_calculator.py. The set -e command ensures that the script exits with non-zero on the first failure.
     Hook -]
 
@@ -88,8 +88,8 @@ missing feature is acceptable; retain the test in the final suite.
     ]
 
 - Blocked commit attempt: [
-    Bash hash - 73237eb3598110f0a838c777dca29372622ba97c
-    Ran command git commit, failed calculator quality gates (evidence/hook-blocked.txt), git status shows changes as still to be commited (evidence/hook-blocked.png).
+    Base hash - e68c55c920b8312cd8f3fc4c4d9cd24b8f6d8666
+    Ran command git commit, failed calculator quality gates (evidence/hook-blocked.txt), git status shows changes as still to be committed (evidence/hook-blocked.png).
     After attempt hash - 73237eb3598110f0a838c777dca29372622ba97c]
 
 - Permitted commit after the fix: [
@@ -98,11 +98,11 @@ missing feature is acceptable; retain the test in the final suite.
 ]
 
 - Hook limitations and independent CI checks: [
-    The hook allows for checks to be ran before changes are even committed to the local git repository. This ensures that the failure it not commited and that only working code can be stored
+    The hook allows for checks to be rUn before changes are even committed to the local git repository. This ensures that the failure it not commited and that only working code can be stored
 
     However, if the hook is not implemented correctly, such as the hook/pre-commit not having the executable permission or core.hooksPath not being configured to hooks folder the hook will not run and protect the repository.
 
-    CI checks are still required to be run independantly as they start from a clean checkout and runs for everyone who pushes to origin stopping people from bypassing the tests that do not have the hook active. The CI calls the same check.sh running the same tests however from a fresh checkout stopping personal untracked files interferring. This allows for trustworthly and repeatable results.
+    CI checks are still required to be run independently as they start from a clean checkout and runs for everyone who pushes to origin stopping people from bypassing the tests that do not have the hook active. The CI calls the same check.sh running the same tests however from a fresh checkout stopping personal untracked files interfering. This allows for trustworthy and repeatable results.
 ]
 
 The hook may use the same failure case as section 2 or another case. A blocked
@@ -121,7 +121,7 @@ commit attempt has no new commit hash; identify its base commit and changes.
     - docker build -t calculator:1.0 .
 
     Docker image tag
-    - calculator:1.0
+    - calculator:1.0  built off commit (2808df30838e292ccd134f6ac52e2c1e8959c2fc)
 
     Docker run commands
     - docker run --rm -v "$(pwd)/results:/app/results" calculator:1.0 data/mixed.csv results/mixed-results.csv
@@ -129,8 +129,8 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 - Input/output transfer: [
     Input
-    - The docker file copys the data folder into the image so that the container reads its own snapshot of the files through COPY data/ ./data/
-    - -v allows me to mount my local files to the docker image allowing the output to be stored in the local results folder and be saved outside of the image.
+    - The docker file copies the data folder into the image so that the container reads its own snapshot of the files through COPY data/ ./data/
+    - -v allows me to mount my local files to the docker container allowing the output to be stored in the local results folder and be saved outside of the image.
 
     Output
     - Local results folder is mounted at /app/results in the docker run command allowing the runner to write the output results.csv into the local results folder through the -v flag.
@@ -139,18 +139,18 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 - Mixed-run interpretation: [
 Native run: 
-    The mixed.csv file was able to be fully processed giving the summary that 8 records were procssed, 4 succeded, 4 failed. [native-mixed-summary.txt]
-    This is the desired output for the input file and displays the the program is working as intended.
+    The mixed.csv file was able to be fully processed giving the summary that 8 records were processed, 4 succeeded, 4 failed. [evidence/native-mixed-summary.txt]
+    This is the desired output for the input file and displays the program is working as intended.
 
-    Record 2 failed with the DIVISION_BY_ZERO Error due to the input (divide, 9, 0) [native-mixed-errors.txt]
+    Record 2 failed with the DIVISION_BY_ZERO Error due to the input (divide, 9, 0) [evidence/native-mixed-errors.txt]
     However, the following record 3 (multiply, 4, 5) succeeded and the rest of the file was able to be processed.
 
 Container run: 
-    The mixed.csv file was fully processed giving an output that 8 records were processed, 4 being succeful and 4 giving errors [docker-mixed-summary.txt]
+    The mixed.csv file was fully processed giving an output that 8 records were processed, 4 being successful and 4 giving errors [evidence/docker-mixed-summary.txt]
     This matches the native run and shows that the image is working as intended
 
-    Record 4 failed with UNKOWN_OPERATION error due to the input being (power, 2, 3) a command that is not recognised [docker-mixed-errors.txt].
-    However, the record 6 (divide, 5, 2) suceeded giving 2.5 and the rest of the file was able to be processed
+    Record 4 failed with UNKNOWN_OPERATION error due to the input being (power, 2, 3) a command that is not recognised [evidence/docker-mixed-errors.txt].
+    However, the record 6 (divide, 5, 2) succeeded giving 2.5 and the rest of the file was able to be processed
 ]
 
 - Python version and Docker environment: [
@@ -164,8 +164,8 @@ Container run:
 - Checked-out source commit and CI run: [
     Commit Hash - b38b3af02a19c8d78f3bafaa420d871c5cd7e2a7
     URL - https://github.com/thodges678/Calculator/actions/runs/47950668323
-    Run summary - Smoke-Test-CI.pdf
-    Log excerpt - Smoke-Test-Log.txt
+    Run summary - evidence/Smoke-Test-CI.pdf
+    Log excerpt - evidence/Smoke-Test-Log.txt
 ]
 
 - Test gate, image build and smoke-test outcomes: [
@@ -178,7 +178,7 @@ Container run:
 ]
 
 - Smoke fixture and expected-output check: [
-    The smoke check script (scripts/smokeCheck.sh) runs the a container from calculator:ci with the path smoke/smoke_input.csv as the input file.
+    The smoke check script (scripts/smokeCheck.sh) creates a container from calculator:ci with the path smoke/smoke_input.csv as the input file.
 
     smoke_input.csv contains 8 test cases 4 which should be successful and 4 which are erroneous and contain all three possible error codes and test all four operators.
 
@@ -188,16 +188,20 @@ Container run:
 - Failure handling: [
     The order of the CI workflow ensures that the test step is run before the docker image is created. This in turn stops the build if the tests failed as they would exit with non-zero causing the workflow to fail.
 
-    In order to ensure that the smoke check fails upon giving an unexpected result, as typically it would return 0 as long as all data was processed irreguardless of result. If smoke_out/smoke-results.csv does not match smoke/smoke_expected.csv (diff -u smoke/smoke_expected.csv smoke_out/smoke-results.csv;). The else section of the if statement is enacted and the script is exited with a value of one (exit 1). Since this is a non-zero value the workflow fails and the error is caught.
+    In order to ensure that the smoke check fails upon giving an unexpected result, as typically it would return 0 as long as all data was processed irrespective of result. If smoke_out/smoke-results.csv does not match smoke/smoke_expected.csv (diff -u smoke/smoke_expected.csv smoke_out/smoke-results.csv;). The else section of the if statement is enacted and the script is exited with a value of one (exit 1). Since this is a non-zero value the workflow fails and the error is caught.
 ]
 
 ## 6. Reproduction notes
 
-- Checkout tested during development: [commit]
+- Checkout tested during development: [f553378b89efcb4a218e45c4053beeed803c8d58]
 
-- Documented setup and commands tried: [README reference]
+- Documented setup and commands tried: [
+    Followed steps from the setup to smoke test section of README.md]
 
-- Outcome and any limitations: [your results]
+- Outcome and any limitations: [
+    All outputs matched the expcted results, 
+    however it was only tested in the ubuntu linux terminal the same one which it was written in.
+]
 
 The final fresh checkout must test the declared release commit. Record its
 outcome in `SUBMISSION.txt` after the documentation is committed, CI passes
